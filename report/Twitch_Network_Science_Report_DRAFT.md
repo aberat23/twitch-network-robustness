@@ -6,7 +6,7 @@
 
 **ELTE — Data Science MSc | Network Science Project | Fall 2026**
 
-**Team members:** [INSERT NAMES]  
+**Team members:** [Berat Göktaş, Krász Márton]  
 **Submission:** 26 November 2026  
 **Dataset:** SNAP Twitch Social Networks (MUSAE), May 2018 snapshot
 

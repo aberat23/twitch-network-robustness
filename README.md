@@ -12,6 +12,14 @@ A reproducible graph-analysis project exploring how hubs, communities and node-r
 
 [Project report (PDF)](report/Twitch_Network_Science_Report.pdf) · [Full report (Markdown)](report/Twitch_Network_Science_Report.md) · [Demo notebook](notebooks/Twitch_Project_Demo.ipynb) · [Reproduction guide](RUN_STEPS.md)
 
+## Project Presentation
+
+Presented and defended on 10 December 2026 at Eötvös Loránd University (ELTE).
+
+- [View Presentation (PDF)](presentation/Twitch_Network_Science_Presentation.pdf)
+- [Download PowerPoint](presentation/Twitch_Network_Science_Presentation.pptx)
+
+
 ## Project at a glance
 
 The project uses the **Twitch Social Networks / MUSAE** archive from Stanford SNAP (May 2018 snapshot) to investigate two real undirected, unweighted mutual-friendship networks: **ENGB** (7,126 users, 35,324 edges) and **DE** (9,498 users, 153,138 edges). The other four language networks are described as context only. Node IDs are archive-local integers (`new_id`) and must not be confused with the separate `id` field.

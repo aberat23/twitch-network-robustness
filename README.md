@@ -1,14 +1,22 @@
 # Structural Analysis and Robustness of Twitch Social Networks
 
-**ELTE Data Science MSc — Network Science, Fall 2026**  
-**Team members:** Berat Göktaş, Krász Márton  
+**Eötvös Loránd University (ELTE) | MSc Data Science | Network Science | Fall 2026**  
+**Authors:** Abdullah Berat Göktaş, Krász Márton  
 **Research question:** *How do degree heterogeneity, community organization and the targeting rule shape the structural vulnerability of English- and German-language Twitch friendship networks?*
+
+## Overview
+
+A reproducible graph-analysis project exploring how hubs, communities and node-removal strategies affect connectivity in real-world social networks.
+
+**Technologies:** Python, NetworkX, NumPy, pandas, matplotlib, Jupyter Notebook.
+
+[Project report (PDF)](report/Twitch_Network_Science_Report.pdf) · [Full report (Markdown)](report/Twitch_Network_Science_Report.md) · [Demo notebook](notebooks/Twitch_Project_Demo.ipynb) · [Reproduction guide](RUN_STEPS.md)
 
 ## Project at a glance
 
 The project uses the **Twitch Social Networks / MUSAE** archive from Stanford SNAP (May 2018 snapshot) to investigate two real undirected, unweighted mutual-friendship networks: **ENGB** (7,126 users, 35,324 edges) and **DE** (9,498 users, 153,138 edges). The other four language networks are described as context only. Node IDs are archive-local integers (`new_id`) and must not be confused with the separate `id` field.
 
-The study satisfies the five substantive parts of the assignment:
+The analysis covers five areas:
 
 - **A — Construction:** archive inspection, node/edge semantics, duplicate checks, no self-loops, optional user attributes, representative community-colored ego views.
 - **B — Structure:** degree distribution and mean, density, clustering, assortativity, centrality, sampled shortest-path length and a diameter **lower bound**, connected components, Louvain communities and modularity.
@@ -16,10 +24,19 @@ The study satisfies the five substantive parts of the assignment:
 - **D — Focused phenomenon:** exact LCC curves under random, static-degree, **adaptive-degree**, approximate-betweenness, and inter-community-degree removal. Robustness is expressed as the integrated LCC curve (AUC). An edge-thinning sensitivity test checks the consequence of matching mean degrees.
 - **E — Reflection:** static-data assumptions, no observed temporal link formation, missing edges, uncertainty, sampling issues, connection-density confounding, simulation-versus-real-service failure.
 
-### Main results (recompute to verify)
+## Key findings
+
+- Targeted removal fragments both networks faster than random removal at matched removal fractions.
+- Adaptive degree removal has the lowest AUC among the five tested strategies for both graphs.
+- The German graph retains more connectivity in the original comparison, but its mean degree is substantially higher.
+- Neither ER nor BA reproduces the observed mean local clustering of the real networks.
+
+### Reported results (recompute to verify)
 
 | Statistic | ENGB | DE |
 |---|---:|---:|
+| Nodes | 7,126 | 9,498 |
+| Edges | 35,324 | 153,138 |
 | Mean degree | 9.914 | 32.246 |
 | Mean local clustering | 0.131 | 0.201 |
 | Assortativity | -0.122 | -0.115 |
@@ -31,10 +48,22 @@ The study satisfies the five substantive parts of the assignment:
 
 **Do not infer causality from cross-language comparisons:** DE is much denser. A transparent random edge-thinning sensitivity experiment changes the comparison and starts DE with about 90% of users in its LCC. Null rewiring preserves degree but changes clustering and connectedness. Neither represents real Twitch behavior.
 
+## Visual results
+
+![Robustness under five node-removal strategies](figures/figure_2_robustness_strategies.png)
+
+*Largest connected component relative to the original network size. Higher AUC indicates greater retention of connectivity under the specified removal strategy.*
+
+![Empirical degree distributions](figures/figure_1_degree_distributions.png)
+
+*Degree distributions and CCDFs show strong heterogeneity; they do not establish a power law.*
+
+![ER and BA model comparison](figures/figure_4_model_comparisons.png)
+
 ## Dataset and how to obtain it
 
 Original dataset: https://snap.stanford.edu/data/twitch-social-networks.html  
-Download `twitch.zip` from this page and place the unmodified file in `data/twitch.zip`. We intentionally do **not** redistribute the SNAP dataset in this submission; include original attribution and check the source's data-use conditions. Files inside the archive are accessed without extraction.
+Download `twitch.zip` from this page and place the unmodified file in `data/twitch.zip`. Consult the original attribution and data-use conditions before redistributing the archive. Files inside the archive are accessed without extraction.
 
 - User records: `twitch/<LANG>/musae_<LANG>_target.csv` (`new_id`, `days`, `views`, `mature`, `partner`, etc.)
 - Edge list: `twitch/<LANG>/musae_<LANG>_edges.csv` (`from`, `to`)
@@ -58,7 +87,7 @@ python -m unittest discover -s tests -v
 
 The independent commands in [RUN_STEPS.md](RUN_STEPS.md) are the **verified reproduction path**. The `run_project.py` convenience orchestrator combines them but may exceed memory or uninterrupted compute budgets in restricted environments. Default seeds are fixed (42 plus transparent offsets); the results directory records the experimental parameters. A notebook with explanatory live code and compact demonstrations is in `notebooks/Twitch_Project_Demo.ipynb`.
 
-If computational resources are limited, run the scripts with `--trials 8 --model-reps 1 --null-reps 1` first; publication results use **24 random attack replicates, 3 ER and BA instances per language, 3 degree-preserving surrogates, and 8 thinning replicates**. `nx.betweenness_centrality` uses 96 source nodes and is *approximate*, whereas each LCC curve for a specified order is computed exactly by reverse-addition union-find.
+If computational resources are limited, run the scripts with `--trials 8 --model-reps 1 --null-reps 1` first; reported results use **24 random attack replicates, 3 ER and BA instances per language, 3 degree-preserving surrogates, and 8 thinning replicates**. `nx.betweenness_centrality` uses 96 source nodes and is *approximate*, whereas each LCC curve for a specified order is computed exactly by reverse-addition union-find.
 
 ## Structure
 
@@ -67,7 +96,7 @@ README.md
 RUN_STEPS.md
 AI_DISCLOSURE.md
 requirements.txt
-data/README.md                  # dataset download instructions; not the archive itself
+data/README.md                  # dataset download instructions
 src/analyze_twitch.py          # reusable NetworkX methods
 src/run_core.py                # structural analysis in isolated process
 src/run_attacks.py             # targeted and random failure curves
@@ -80,8 +109,10 @@ tests/test_robustness.py        # unit tests for exact LCC curves and adaptive d
 notebooks/Twitch_Project_Demo.ipynb
 results/*.csv, results/manifest.json
 figures/*.png
-report/Twitch_Network_Science_Report_DRAFT.md
-report/Twitch_Network_Science_Report_DRAFT.pdf
+report/Twitch_Network_Science_Report.md
+report/Twitch_Network_Science_Report.pdf
+report/Twitch_Network_Science_Report.html
+report/report.css
 ```
 
 ## Scientific notes / limitations
@@ -94,14 +125,17 @@ report/Twitch_Network_Science_Report_DRAFT.pdf
 6. Rewiring preserves the node-by-node degree sequence but may disconnect the graph; it is used as an explanatory comparison, not a claim about what would happen if Twitch connections were randomized.
 7. The simulated density matching by random edge deletion is a deliberately aggressive perturbation; it creates isolated nodes and cannot isolate a unique causal influence of density.
 
-## Submission checklist (complete before submission)
+## Academic context and contributors
 
-- [ ] Fill in the team members on the README and report cover.
-- [ ] Each team member reviews the code and can explain union-find, Louvain, model matching and limitations.
-- [ ] Run the code on your own machine; compare the CSV/plots and log Python/package versions.
-- [ ] Ensure the final repository has the report, figures, results, source code, dependencies, and AI disclosure.
-- [ ] Create **one** GitHub repository for the team and grant access to `sziklaye` before **26 Nov 2026, 23:59** (per instructor's provided assignment).
-- [ ] Register for the **3 or 10 December 2026** presentation; prepare a 10–15-minute oral defense and live code demonstration.
+- **Institution:** Eötvös Loránd University (ELTE), Faculty of Informatics
+- **Programme:** MSc Data Science
+- **Course:** Network Science, Fall 2026
+- **Authors:** Abdullah Berat Göktaş and Krász Márton
+- **Presentation and oral examination:** 10 December 2026
+- **Academic outcome:** Abdullah Berat Göktaş completed the course with grade 5/5 (Excellent).
+- **Original team repository:** [NetworkScience_Project1126](https://github.com/MxrziKay/NetworkScience_Project1126)
+
+This repository is a portfolio fork of the original collaborative project.
 
 ## References
 
